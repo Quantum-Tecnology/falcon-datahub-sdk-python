@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "falcon-datahub-sdk"
+version = "0.1.0"
+description = "SDK Python do Falcon DataHub — dados públicos do Brasil (placas, CNPJ, CEP, FIPE, ações, códigos fiscais e mais)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Gustavo Santarosa" }]
+keywords = ["datahub", "falcon", "placa", "cnpj", "cep", "fipe", "brasil", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Natural Language :: Portuguese (Brazilian)",
+]
+# Zero dependências de runtime: usa só a stdlib (urllib).
+dependencies = []
+
+[project.urls]
+Homepage = "https://datahub.falcon-server.com.br"
+Repository = "https://github.com/FalconProjectApp/falcon-datahub-sdk-python"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/falcon_datahub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
