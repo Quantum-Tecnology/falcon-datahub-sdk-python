@@ -62,8 +62,37 @@ def test_fipe_price_rota_completa(dh):
 def test_bcb_ipca_com_ano(dh):
     dh.bcb.ipca(2025)
     c = last(dh)
-    assert c["path"] == "private/v1/bcb/ipca"
-    assert c["query"] == {"year": 2025}
+    assert c["path"] == "private/v1/bcb/ipca/2025"
+    assert c["query"] is None
+
+
+def test_ip_com_database_id(dh):
+    dh.ip.search("8.8.8.8", database_id=1)
+    assert last(dh)["path"] == "private/v1/ip/8.8.8.8/search/database-id/1"
+
+
+def test_fiscal_service_codes_list_filtros(dh):
+    dh.fiscal.service_codes_list(search="software", item=1, page=2)
+    c = last(dh)
+    assert c["path"] == "private/v1/service-codes"
+    assert c["query"] == {"search": "software", "filter[item]": 1, "page": 2}
+
+
+def test_fiscal_municipal_service_codes_list_filtros(dh):
+    dh.fiscal.municipal_service_codes_list(
+        municipio_ibge="3501608",
+        c_trib_nac="080201",
+        search="dev",
+        page=1,
+    )
+    c = last(dh)
+    assert c["path"] == "private/v1/municipal-service-codes"
+    assert c["query"] == {
+        "filter[municipio_ibge]": "3501608",
+        "filter[c_trib_nac]": "080201",
+        "search": "dev",
+        "page": 1,
+    }
 
 
 def test_market_data_normaliza_par(dh):
@@ -75,7 +104,7 @@ def test_market_data_normaliza_par(dh):
 
 def test_validate_pix(dh):
     dh.validate.pix("chave@pix.com")
-    assert last(dh)["path"] == "private/v1/validate/pix/chave@pix.com"
+    assert last(dh)["path"] == "private/v1/validate/pix/chave%40pix.com"
 
 
 def test_cities_filtro_estado(dh):

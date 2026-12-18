@@ -17,8 +17,11 @@ class BcbResource(Resource):
         return self._get("private/v1/bcb/cdi")
 
     def ipca(self, year: int | None = None) -> ApiResponse:
-        query = {"year": year} if year is not None else None
-        return self._get("private/v1/bcb/ipca", query)
+        """Série histórica do IPCA (opcionalmente filtrada por `year`)."""
+        path = "private/v1/bcb/ipca"
+        if year is not None:
+            path += f"/{year}"
+        return self._get(path)
 
     def currency(self, from_: str, to: str) -> ApiResponse:
         """Cotação de câmbio de `from_` para `to` (ex.: USD, BRL)."""

@@ -1,6 +1,8 @@
 """Consultas por documento: placa, CNPJ, CEP, CNAE, NCM, IP, ações/FIIs."""
 from __future__ import annotations
 
+import urllib.parse
+
 from ..response import ApiResponse
 from .base import Resource
 
@@ -42,11 +44,15 @@ class NcmResource(Resource):
 
 class IpResource(Resource):
     def search(self, ip: str, database_id: int | None = None) -> ApiResponse:
-        query = {"database_id": database_id} if database_id is not None else None
-        return self._get(f"private/v1/ip/{ip}/search", query)
+        """Geolocalização do IP informado (opcionalmente filtrando por `database_id`)."""
+        path = f"private/v1/ip/{ip}/search"
+        if database_id is not None:
+            path += f"/database-id/{database_id}"
+        return self._get(path)
 
 
 class ActionResource(Resource):
     def search(self, action: str) -> ApiResponse:
         """Cotação/dados de uma ação ou FII da B3 (ex.: PETR4, HGLG11)."""
-        return self._get(f"private/v1/action/{action.upper()}/search")
+        encoded = urllib.parse.quote(action.upper(), safe="")
+        return self._get(f"private/v1/action/{encoded}/search")

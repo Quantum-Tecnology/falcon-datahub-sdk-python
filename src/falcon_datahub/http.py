@@ -73,10 +73,12 @@ class HttpClient:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310
                 raw = self._read(resp)
                 status = resp.status
+                resp_headers = resp.headers
         except urllib.error.HTTPError as exc:
             # Lê SEMPRE o corpo do erro: a API traz a mensagem/motivo no JSON.
             raw = self._read(exc)
             status = exc.code
+            resp_headers = exc.headers
         except TimeoutError:
             raise TimeoutError_(f"Tempo esgotado após {self.timeout}s", None, None) from None
         except urllib.error.URLError as exc:
@@ -88,8 +90,12 @@ class HttpClient:
         if 200 <= status < 300:
             return api
 
-        self._raise_for_status(status, parsed if isinstance(parsed, dict) else {}, api)
-        return api  # inalcançável; _raise_for_status sempre lança em erro
+        return self._raise_for_status(
+            status,
+            parsed if isinstance(parsed, dict) else {},
+            api,
+            resp_headers,
+        )
 
     @staticmethod
     def _read(resp: Any) -> bytes:
@@ -111,7 +117,12 @@ class HttpClient:
             return {}
 
     @staticmethod
-    def _raise_for_status(status: int, body: dict[str, Any], api: ApiResponse) -> None:
+    def _raise_for_status(
+        status: int,
+        body: dict[str, Any],
+        api: ApiResponse,
+        headers: Any = None,
+    ) -> ApiResponse:
         msg = api.message
         if status == 401:
             raise AuthError(msg, status, api)
@@ -130,7 +141,13 @@ class HttpClient:
             )
         if status == 429:
             retry = body.get("retry_after")
-            raise RateLimitError(msg, int(retry) if retry else None, status, api)
+            if retry is None and headers is not None:
+                retry = headers.get("Retry-After") or headers.get("retry-after")
+            try:
+                retry_int = int(retry) if retry is not None else None
+            except (TypeError, ValueError):
+                retry_int = None
+            raise RateLimitError(msg, retry_int, status, api)
         if status >= 500:
             raise ServerError(msg, status, api)
-        raise ServerError(msg, status, api)
+        return api

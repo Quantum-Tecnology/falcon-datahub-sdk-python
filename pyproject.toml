@@ -25,7 +25,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://datahub.falcon-server.com.br"
-Repository = "https://github.com/FalconProjectApp/falcon-datahub-sdk-python"
+Repository = "https://github.com/Quantum-Tecnology/falcon-datahub-sdk-python"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]

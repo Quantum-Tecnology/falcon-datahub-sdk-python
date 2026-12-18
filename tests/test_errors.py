@@ -77,3 +77,17 @@ def test_429_rate_limit(monkeypatch):
     with pytest.raises(RateLimitError) as e:
         c.request("GET", "x", "t")
     assert e.value.retry_after == 30
+
+
+def test_429_retry_after_pelo_header(monkeypatch):
+    c = run(monkeypatch, 429, {"message": "devagar"}, headers={"Retry-After": "45"})
+    with pytest.raises(RateLimitError) as e:
+        c.request("GET", "x", "t")
+    assert e.value.retry_after == 45
+
+
+def test_400_retorna_api_response(monkeypatch):
+    c = run(monkeypatch, 400, {"success": False, "message": "requisição inválida"})
+    resp = c.request("GET", "x", "t")
+    assert resp.success is False
+    assert resp.status_code == 400
