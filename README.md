@@ -57,21 +57,21 @@ from falcon_datahub import FalconConfig, FalconDataHub
 
 dh = FalconDataHub(
     token="fdx_...",
-    base_url="https://beta.falcon-server.com.br:8443/data-hub",  # padrão de produção
+    base_url="https://datahub-api.falcon-server.com.br",  # padrão de produção
     timeout=20.0,
 )
 
 # Ou passando um FalconConfig explícito:
 config = FalconConfig(
     token="fdx_...",
-    base_url="https://beta.falcon-server.com.br:8443/data-hub",
+    base_url="https://datahub-api.falcon-server.com.br",
     timeout=30.0,
     user_agent=None,  # opcional; padrão já compatível com o WAF
 )
 dh = FalconDataHub(config=config)
 ```
 
-> **Atenção ao host:** a API fica em `https://beta.falcon-server.com.br:8443/data-hub` (já configurado como padrão). O host `datahub.falcon-server.com.br` é apenas o site/painel.
+> **Atenção ao host:** a API fica em `https://datahub-api.falcon-server.com.br` (já configurado como padrão). O host `datahub.falcon-server.com.br` é apenas o site/painel.
 
 ---
 

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "falcon-datahub-sdk"
-version = "0.1.0"
+version = "0.1.1"
 description = "SDK Python do Falcon DataHub — dados públicos do Brasil (placas, CNPJ, CEP, FIPE, ações, códigos fiscais e mais)."
 readme = "README.md"
 license = { text = "MIT" }

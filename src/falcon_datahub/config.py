@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 # Endpoint de produção da API do DataHub. Atenção: a API fica aqui, não em
 # datahub.falcon-server.com.br (esse host é só o site e devolve 404 na API).
-DEFAULT_BASE_URL = "https://beta.falcon-server.com.br:8443/data-hub"
+DEFAULT_BASE_URL = "https://datahub-api.falcon-server.com.br"
 
 
 @dataclass
