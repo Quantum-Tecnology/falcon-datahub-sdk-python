@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [0.1.1]
+
+### Alterado
+- Endereço padrão da API passa a ser `https://datahub-api.falcon-server.com.br`. O antigo
+  (`beta.falcon-server.com.br`) continua funcionando: quem já usa não precisa
+  mudar nada.
+
 ## [0.1.0] — 2026-12-17
 
 Primeira versão.
